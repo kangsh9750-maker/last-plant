@@ -1181,7 +1181,7 @@ const RDG=[];{let q=36036;const rs=()=>(q=q*48271%2147483647)/2147483647,far=(x,
   for(let h=0;h<e&&hit<0;h++){const i=Q[h],c=i%BW,r=i/BW|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=c+a,y=r+b,j=y*BW+x;if(!op(x,y)||D[j]!==-1||WC[j]>KR[n]+12)continue;D[j]=i;Q[e++]=j;if(WC[j]<KR[n]-4){hit=j;break}}}
   if(hit<0)break;let b=hit,m=1e9;for(let j=hit;j>=0;j=D[j]){const d=Math.abs(WC[j]-KR[n]-.5);if(d<m){m=d;b=j}}RG9[b]=n;if(MTM[b]===2){MTM[b]=0;const i=TRE.findIndex(q=>(q[1]/T|0)*BW+(q[0]/T|0)===b);if(i>=0)TRE.splice(i,1)}}}
 const inMine=(x,y)=>{const f=q=>{const u=(x-q.x)*q.dx+(y-q.y)*q.dy,v=-(x-q.x)*q.dy+(y-q.y)*q.dx;return u>-30&&u<136&&Math.abs(v)<32};return MNE.some(f)||NW9.some(f)};
-const WL=[],WLN=[[],[],[],[],[],[]],wlC=new Int16Array(BW*BH).fill(-1),WHP=[0,3400,3200,3000,0,0];
+const WL=[],WLN=[[],[],[],[],[],[]],wlC=new Int16Array(BW*BH).fill(-1),WHP=[0,2000,3000,4000,0,0];
 {/* 울타리를 따라 이어진 칸을 세 칸씩 끊는다. 조각마다 체력이 따로다 */
  for(const n of[1,2,3]){const C=[];for(let r=0;r<318;r++)for(let c=8;c<BW;c++)if(ringOf(c,r)===n&&MTM[r*BW+c]!==1&&![...GDS(n)].some(d=>GATES[d+n].cells.some(q=>q[0]===c&&q[1]===r)))C.push([c,r]);C.sort((a,b)=>a[0]+a[1]-b[0]-b[1]||a[0]-b[0]);
   let G=[];const R9=[],nx=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))<3;for(const c of C){if(G.length&&!nx(c,G[G.length-1])){R9.push(G);G=[]}G.push(c)}if(G.length)R9.push(G);
@@ -1756,7 +1756,7 @@ const DEC=[],DCK={wall:['무너진 담',25],car:['부서진 차',35],rock:['돌�
 function cutK(k){if(k[0]==='o'?DEC[+k.slice(1)].gone:clr9(k))return 0;if(mode==='night'&&!xNr(k)){ban('싸우는 동안에는 가까이 가야 치운다',0,1.6);return 0}if(!afford(cutC(k)))return 0;const o=xO(k),c=o.x/T|0,r=o.y/T|0,p=cutC(k).gold;for(let i=0;i<14;i++)fx.push({t:'p',x:o.x+(R()-.5)*26,y:o.y+(R()-.5)*26,vx:(R()-.5)*130,vy:-20-R()*70,l:.9,m:.9,c:k[0]==='t'?['#4d5f36','#7a5a36'][i%2]:['#8a8172','#5c564c'][i%2],r:i%2?6:4});
  if(k[0]==='o'){const q=DEC[+k.slice(1)];q.gone=1;S.dc=[...S.dc||[],[q.x|0,q.y|0,q.r]];for(let i=WKP.length;i--;)if(hyp(WKP[i][0]-q.x,WKP[i][1]-q.y)<6)WKP.splice(i,1)}else{S.clr=[...S.clr||[],k];if(k[0]==='v')vClr(+k.slice(1));else for(const[a,b]of k[0]==='t'?[[+k.slice(1)%BW,+k.slice(1)/BW|0]]:RKS[+k.slice(1)].C)if(M[b*W+a]===4)M[b*W+a]=0;dcCell();fenV++;refield()}
  exV++;say(c,r,'-'+p);k[0]==='t'?sfx.wall('wood',o.x,o.y):sfx.crash(o.x,o.y);if(mode==='prep')keepAll();else keepB();return 1}
-const gone9=k=>!!(S.xc&&S.xc.includes(k)),clr9=k=>!!(S.clr&&S.clr.includes(k)),xMx=k=>k[0]==='w'?WHP[WL[+k.slice(1)].n]*(1+.12*gu('wal'))*(1+.3*up('wall')):k[0]==='c'?800:k[0]==='d'?900:1,xHp=k=>S.xh&&S.xh[k]!==undefined?S.xh[k]:xMx(k),xDn=k=>!(xHp(k)>0),xF=k=>clamp(xHp(k)/xMx(k),0,1),
+const gone9=k=>!!(S.xc&&S.xc.includes(k)),clr9=k=>!!(S.clr&&S.clr.includes(k)),xMx=k=>k[0]==='w'?WHP[WL[+k.slice(1)].n]*(1+.12*gu('wal'))*(1+.3*up('wall')):k[0]==='c'?800:k[0]==='d'?900:1,xHp=k=>S.xh&&S.xh[k]!==undefined?Math.min(S.xh[k],xMx(k)):xMx(k),xDn=k=>!(xHp(k)>0),xF=k=>clamp(xHp(k)/xMx(k),0,1),
  xO=k=>{const i=+k.slice(1);if(k[0]==='w'){const q=WL[i];return{x:q.x,y:q.y,n:`${q.n}차 울타리`,h:34,d:''}}if(k[0]==='t')return{x:i%BW*T+10,y:(i/BW|0)*T+10,n:'나무',h:40,d:''};if(k[0]==='k'){const q=RKS[i];return{x:q.c*T,y:q.r*T,n:'바위',h:22,d:''}}if(k[0]==='v'){const[t,c,r,w,h]=VB[i];return{x:(c+w/2)*T,y:(r+h/2)*T,n:VT9[t][0],h:40,d:''}}if(k[0]==='o'){const q=DEC[i];return{x:q.x,y:q.y,n:DCK[q.k][0],h:26,d:''}}if(k[0]==='c'){const q=DCP[i];return{x:q.c*T+(q.w>6?50:40),y:q.r*T+30,n:'본진 막사',h:44,d:'본진 병사 다섯이 지낸다'}}const q=MNE[i];return k[0]==='d'?{x:q.x+q.dx*125,y:q.y+q.dy*125,n:'광물저장고',h:40,d:'부서지면 광산이 멈춘다'}:{x:q.x+q.dx*30,y:q.y+q.dy*30,n:'새 광산',h:40,d:''}},
  xFx=k=>({gold:Math.max(1,Math.ceil((1-xF(k))*(k[0]==='w'?10+7*WL[+k.slice(1)].n:70)*(mode==='night'?1.5:1)))}),xRb=k=>({gold:k[0]==='w'?20+10*WL[+k.slice(1)].n:150}),xRt=k=>k[0]==='w'?6:15,xKs=()=>Object.keys(S.xh||{}),wlBr=n=>WLN[n].some(q=>xDn('w'+q.i)),xNr=k=>{const o=xO(k);return hyp(o.x-P.x,o.y-P.y)<190};
 /* 칸을 막거나 트고, 길과 모습을 새로 고친다 */
@@ -3470,7 +3470,7 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script><script>/* 웹앱 껍데기: 게임 코드와 따로 돈다 */
 (()=>{
-const V='75a4fdd67dfb',$=i=>document.getElementById(i);
+const V='47ab66352dff',$=i=>document.getElementById(i);
 let bar=null,ask=null,seen='';
 function toast(html,on,ms){bar?.remove();bar=document.createElement('div');bar.id='wa';bar.innerHTML=html;document.body.append(bar);const b=bar;
  b.querySelector('[data-y]').onclick=()=>{b.remove();on()};b.querySelector('[data-n]').onclick=()=>b.remove();if(ms)setTimeout(()=>b.remove(),ms)}
